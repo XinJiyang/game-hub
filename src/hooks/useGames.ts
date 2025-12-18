@@ -1,6 +1,7 @@
 import { platform } from "node:os";
 import useData from "./useData";
 import { Genre } from "./useGenres";
+import { GameQuery } from "@/App";
 
 export interface Platform {
   id: number;
@@ -17,13 +18,13 @@ export interface Game {
 }
 
 
-const useGames = (selectedGenre: Genre | null, selectedPlatform: Platform | null) =>
+const useGames = (
+  gameQuery: GameQuery
+) =>
   useData<Game>('/games', {
     params: {
-      genres: selectedGenre?.id,
-      platforms: selectedPlatform?.id
-    }}, [
-    selectedGenre?.id, selectedPlatform?.id
-  ])
+      genres: gameQuery.genre?.id,
+      platforms: gameQuery.platform?.id
+    }}, [gameQuery])
 
 export default useGames;
