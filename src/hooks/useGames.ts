@@ -1,6 +1,4 @@
-import { platform } from "node:os";
 import useData from "./useData";
-import { Genre } from "./useGenres";
 import { GameQuery } from "@/App";
 
 export interface Platform {
@@ -25,7 +23,8 @@ const useGames = (
     params: {
       genres: gameQuery.genre?.id,
       platforms: gameQuery.platform?.id,
-      ordering: gameQuery.sortOrder
+      ordering: gameQuery.sortOrder,
+      search: gameQuery.searchText
     }}, [gameQuery])
 
 export default useGames;
