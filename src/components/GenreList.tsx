@@ -27,8 +27,9 @@ const GenreList = ({ selectedGenre, onSelectGenre }: Props) => {
             <Button
               fontWeight={genre.id === selectedGenre?.id ? "bold" : "normal"}
               onClick={() => onSelectGenre(genre)}
-              fontSize="lg"
+              fontSize="sm"
               variant="plain"
+              padding={0}
             >
               {genre.name}
             </Button>
