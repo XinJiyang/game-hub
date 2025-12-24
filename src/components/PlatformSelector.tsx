@@ -16,7 +16,7 @@ const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Button>
+        <Button bg="gray.800" color="gray.100" _hover={{ bg: "gray.700" }}>
           {selectedPlatform?.name || "Platforms"}
           <BsChevronDown />
         </Button>
